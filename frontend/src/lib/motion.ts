@@ -2,7 +2,7 @@ import type { Transition, Variants } from 'framer-motion'
 
 export const defaultTransition: Transition = {
   duration: 0.25,
-  ease: 'easeOut',
+  ease: (progress: number) => 1 - (1 - progress) ** 3,
 }
 
 export const fadeInUp: Variants = {
