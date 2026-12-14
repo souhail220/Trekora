@@ -1,0 +1,16 @@
+/* Optional layout primitives for areas where CSS Grid is clearer than utility classes. */
+.grid-auto-fit {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--grid-min, 16rem)), 1fr));
+  gap: var(--grid-gap, 1rem);
+}
+
+.grid-sidebar {
+  display: grid;
+  grid-template-columns: minmax(14rem, 1fr) minmax(0, 3fr);
+  gap: var(--grid-gap, 1.5rem);
+}
+
+@media (max-width: 48rem) {
+  .grid-sidebar { grid-template-columns: 1fr; }
+}

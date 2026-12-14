@@ -1,6 +1,28 @@
-# React + TypeScript + Vite
+# Trekora frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+React 19, TypeScript, and Vite application. The starter screen is in `src/App.tsx`.
+
+## UI foundation
+
+- Tailwind CSS 4 is enabled through `@tailwindcss/vite`; its stylesheet entry is `src/index.css`.
+- CSS Grid helpers live in `src/styles/grid.css`: use `.grid-auto-fit` or `.grid-sidebar`, or use Tailwind grid utilities.
+- Routes are declared in `src/router.tsx`; `RouterProvider` is mounted in `src/main.tsx`.
+- TanStack Query uses the shared `queryClient` in `src/lib/queryClient.ts`, mounted at the app root.
+- Framer Motion transition and variant defaults are exported from `src/lib/motion.ts`.
+- Embla's React hook and types are re-exported from `src/lib/useEmbla.ts`.
+
+Example imports:
+
+```tsx
+import { motion } from 'framer-motion'
+import { useQuery } from '@tanstack/react-query'
+import { useEmblaCarousel } from '../lib/useEmbla'
+import { fadeInUp } from '../lib/motion'
+```
+
+Add screens to the route table and wrap data access in `useQuery`/`useMutation` hooks. Keep remote API functions alongside the feature that owns them.
+
+Install the declared frontend packages with `npm install` after network access to the npm registry is available.
 
 Currently, two official plugins are available:
 
