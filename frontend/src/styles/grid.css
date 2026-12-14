@@ -1,4 +1,9 @@
 /* Optional layout primitives for areas where CSS Grid is clearer than utility classes. */
+:root {
+  --grid-gap: 1rem;
+  --grid-min: 16rem;
+}
+
 .grid-auto-fit {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--grid-min, 16rem)), 1fr));
